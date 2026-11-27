@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- signin.m1nu5.com/pair#<code>: what the pairing QR code on the M1NU5 browser page opens on a phone. It hands the
+     code to the M1NU5 app (m1nu5://pair?code=...), where the user approves the computer. The code is in the fragment,
+     so it never reaches a server; this page sends nothing anywhere and loads nothing from elsewhere. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>M1NU5 · Sign in a computer</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #08090c;
+      color: rgba(255,255,255,.74); font: 16px/1.5 system-ui, -apple-system, sans-serif; padding: 0 16px; text-align: center; }
+    h1 { color: #fff; font-weight: 300; letter-spacing: .08em; margin: 0 0 8px; }
+    .code { color: #d9b982; font: 34px ui-monospace, Menlo, Consolas, monospace; letter-spacing: 4px; margin: 18px 0; }
+    a.button { display: inline-block; padding: 14px 26px; border-radius: 999px; background: #d9b982; color: #14161d;
+      font-weight: 600; text-decoration: none; }
+    .small { font-size: 14px; margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>M1NU5</h1>
+    <p id="text">Sign in the computer that shows this code.</p>
+    <div class="code" id="code"></div>
+    <a class="button" id="open" href="#">Open the M1NU5 app</a>
+    <p class="small" id="hint">No app? Type the code in the M1NU5 app: Settings, Computers, Sign in a computer.</p>
+  </main>
+  <script>
+    (function () {
+      var code = decodeURIComponent(location.hash.slice(1)).toUpperCase().replace(/[^A-Z0-9]/g, '');
+      var open = document.getElementById('open');
+      if (code.length !== 8) {
+        document.getElementById('text').textContent = 'This link has no sign-in code. Show a new one on the computer.';
+        open.hidden = true;
+        return;
+      }
+      document.getElementById('code').textContent = code.slice(0, 4) + '-' + code.slice(4);
+      open.href = 'm1nu5://pair?code=' + code;
+    })();
+  </script>
+</body>
+</html>
